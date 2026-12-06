@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  # Daily rebuild so events move from "Upcoming" to "Past Events" on their own.
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:

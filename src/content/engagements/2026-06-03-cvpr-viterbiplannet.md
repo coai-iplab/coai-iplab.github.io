@@ -1,10 +1,12 @@
 ---
-date: "3-7 June 2026"
+date: "3–7 June 2026"
+start: "2026-06-03"
+end: "2026-06-07"
+event: "CVPR 2026"
 title: "ViterbiPlanNet: Injecting Procedural Knowledge via Differentiable Viterbi for Planning in Instructional Videos"
 venue: "CVPR 2026 Workshops & Main Conference"
 type: "Oral & Poster Presentations"
 slides: ""
-upcoming: false
 speaker: ["Luigi Seminara", "Davide Moltisanti (University of Bath)", "Antonino Furnari"]
 speakerId: ["luigi_seminara", "https://www.davidemoltisanti.com/research/", "antonino_furnari"]
 mediaCard: "cvpr2026"

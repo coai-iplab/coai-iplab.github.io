@@ -1,30 +1,42 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { Calendar, Presentation, ExternalLink, Image } from 'lucide-react';
-import { COLORS } from '../utils/constants';
+import EngagementEntry from '../components/EngagementEntry.astro';
+import { Calendar, ExternalLink } from 'lucide-react';
 import { withBase } from '../lib/url';
+import { isUpcoming, byStartAsc, speakersOf, type Engagement } from '../lib/engagements';
 
-const engagements = (await getCollection('engagements'))
-  .sort((a, b) => {
-    const numA = parseInt(a.id.replace('talk-', ''));
-    const numB = parseInt(b.id.replace('talk-', ''));
-    if (isNaN(numA) && isNaN(numB)) return a.id.localeCompare(b.id);
-    if (isNaN(numA)) return 1;
-    if (isNaN(numB)) return -1;
-    if (numA !== numB) return numA - numB;
-    return a.id.localeCompare(b.id);
-  });
+const all = await getCollection('engagements');
 
-const engagementsWithContent = await Promise.all(
-  engagements.map(async (talk) => {
+const upcomingTalks = await Promise.all(
+  all.filter((e) => isUpcoming(e)).sort(byStartAsc).map(async (talk) => {
     const { Content } = await render(talk);
     return { talk, Content };
   })
 );
 
-const upcomingTalks = engagementsWithContent.filter(t => t.talk.data.upcoming);
-const pastTalks = engagementsWithContent.filter(t => !t.talk.data.upcoming);
+// Past events: entries sharing `event` become one "Co-AI @ <event>" card.
+type Card = { key: string; event?: string; eventUrl?: string; mediaCard?: string; mediaCardLabel?: string; entries: Engagement[]; latest: string };
+const cardMap = new Map<string, Card>();
+for (const e of all.filter((e) => !isUpcoming(e)).sort(byStartAsc)) {
+  const key = e.data.event ? `event:${e.data.event}` : `id:${e.id}`;
+  const card = cardMap.get(key) ?? { key, event: e.data.event, entries: [], latest: e.data.start };
+  card.entries.push(e);
+  if (e.data.start > card.latest) card.latest = e.data.start;
+  card.eventUrl ??= e.data.eventUrl;
+  if (e.data.mediaCard && !card.mediaCard) {
+    card.mediaCard = e.data.mediaCard;
+    card.mediaCardLabel = e.data.mediaCardLabel;
+  }
+  cardMap.set(key, card);
+}
+const pastCards = [...cardMap.values()].sort((a, b) => b.latest.localeCompare(a.latest));
+const pastYears = [...new Set(pastCards.map((c) => c.latest.slice(0, 4)))];
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthYear = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+const PERSONAL_NEWS_URL = 'https://antoninofurnari.github.io/news/';
 ---
 
 <Layout title="Co-AI Research Group | Public Engagement">
@@ -32,7 +44,7 @@ const pastTalks = engagementsWithContent.filter(t => !t.talk.data.upcoming);
     <header class="border-b border-gray-200 dark:border-gray-800 pb-8">
       <h2 class="text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight">Public Engagement</h2>
       <p class="text-xl text-gray-600 dark:text-gray-300 font-[600] leading-relaxed">
-        Seminars, keynotes, and academic talks by members of the Co-AI Research Group.
+        Talks, tutorials, workshops, challenges and paper presentations by members of the Co-AI Research Group.
       </p>
     </header>
 
@@ -56,12 +68,7 @@ const pastTalks = engagementsWithContent.filter(t => !t.talk.data.upcoming);
       <div class="space-y-6">
         <h3 class="text-xs font-[900] uppercase tracking-widest px-2 border-l-4" style="color: #e86f38; border-color: #e86f38;">Upcoming Events</h3>
         {upcomingTalks.map(({ talk, Content }) => {
-          const speakers = Array.isArray(talk.data.speaker) ? talk.data.speaker : [talk.data.speaker];
-          const speakerIds = Array.isArray(talk.data.speakerId) ? talk.data.speakerId : [talk.data.speakerId];
-          const speakerList = speakers.map((name, idx) => ({
-            name,
-            id: speakerIds[idx] || speakerIds[0]
-          }));
+          const speakerList = speakersOf(talk);
 
           return (
             <div class="bg-gradient-to-br from-red-50/30 to-orange-50/30 dark:from-red-950/10 dark:to-orange-950/10 p-8 rounded-3xl border border-red-100 dark:border-red-900/20 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
@@ -119,69 +126,46 @@ const pastTalks = engagementsWithContent.filter(t => !t.talk.data.upcoming);
       </div>
     )}
 
-    <div class="space-y-6 pt-6">
-      <h3 class="text-xs font-[900] text-gray-400 dark:text-gray-500 uppercase tracking-widest px-2 border-l-4 border-gray-400 dark:border-gray-500">Past Talks</h3>
-      {pastTalks.map(({ talk, Content }) => {
-        const speakers = Array.isArray(talk.data.speaker) ? talk.data.speaker : [talk.data.speaker];
-        const speakerIds = Array.isArray(talk.data.speakerId) ? talk.data.speakerId : [talk.data.speakerId];
-        const speakerList = speakers.map((name, idx) => ({
-          name,
-          id: speakerIds[idx] || speakerIds[0]
-        }));
-
-        return (
-          <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col sm:flex-row gap-6 hover:shadow-md transition-shadow">
-            <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center bg-gray-50 dark:bg-gray-850 text-gray-500 dark:text-gray-400 border border-gray-100 dark:border-gray-800">
-              <Presentation size={28} />
-            </div>
-            <div class="flex-grow">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="text-sm font-[900] text-gray-400 dark:text-gray-500 font-mono">{talk.data.date}</span>
-                <span class="px-3 py-1 rounded-full text-xs font-[800] uppercase tracking-wider" style={`background-color: ${COLORS.teal}15; color: ${COLORS.teal};`}>
-                  {talk.data.type}
-                </span>
-              </div>
-              <h3 class="text-2xl font-[900] text-gray-900 dark:text-white mb-2">{talk.data.title}</h3>
-              <p class="text-gray-600 dark:text-gray-300 font-[700] mb-2">{talk.data.venue}</p>
-              {!talk.data.hideSpeakers && (
-                <p class="text-gray-500 dark:text-gray-400 text-sm font-[700] mb-4">
-                  {(talk.data.type === 'Oral & Poster Presentations' || talk.data.type === 'Poster Presentations') && 'Authors: '}{speakerList.map((sp, idx) => (
-                    <span><a href={sp.id.startsWith('http') ? sp.id : withBase(`/team/${sp.id}`)} class={`text-blue-600 dark:text-blue-455 hover:underline font-[800] ${(sp.name === 'Luigi Seminara' || sp.name === 'Antonino Furnari') ? 'underline' : ''}`}>{sp.name}</a>{idx < speakerList.length - 1 ? (speakerList.length > 2 ? ', ' : ' & ') : ''}</span>
-                  ))}
-                </p>
+    <section class="space-y-10 pt-6">
+      <h3 class="text-xs font-[900] text-gray-400 dark:text-gray-500 uppercase tracking-widest px-2 border-l-4 border-gray-400 dark:border-gray-500">Past Events</h3>
+      {pastYears.map((year) => (
+        <div class="space-y-5">
+          <h4 class="text-3xl font-[900] text-gray-900 dark:text-white tracking-tight">{year}</h4>
+          {pastCards.filter((c) => c.latest.startsWith(year)).map((card) => (
+            <div class="bg-white dark:bg-gray-900 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+              {card.event && (
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5 pb-4 border-b border-gray-100 dark:border-gray-800">
+                  <h4 class="text-xl md:text-2xl font-[900] tracking-tight text-gray-900 dark:text-white">
+                    Co-AI @ {card.eventUrl ? <a href={card.eventUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">{card.event}</a> : card.event}
+                  </h4>
+                  <span class="text-xs font-[900] uppercase tracking-widest text-gray-400 dark:text-gray-500">{monthYear(card.entries[0].data.start)}</span>
+                </div>
               )}
-
-              {/* Talk Body Content */}
-              <div class="text-gray-600 dark:text-gray-400 font-[500] leading-relaxed mb-4 engagement-body prose prose-sm max-w-none">
-                <Content />
+              <div class="divide-y divide-gray-100 dark:divide-gray-800">
+                {card.entries.map((entry) => <EngagementEntry entry={entry} />)}
               </div>
-
-              <div class="flex flex-wrap gap-2">
-                {talk.data.paperUrl && (
-                  <a href={withBase(talk.data.paperUrl)} class="inline-flex items-center text-sm font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-4 py-2 rounded-xl transition-colors">
-                    Paper Page <ExternalLink size={16} class="ml-2" />
+              {card.mediaCard && (
+                <div class="mt-5">
+                  <a href={withBase(`/media/${card.mediaCard}`)} class="inline-flex items-center text-sm font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-4 py-2 rounded-xl transition-colors">
+                    {card.mediaCardLabel ?? `See All ${card.event ?? ''} Research Highlights`} <ExternalLink size={16} class="ml-2" />
                   </a>
-                )}
-                {talk.data.slides && talk.data.slides !== "visapp2019" && (
-                  <a href={talk.data.slides} target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-4 py-2 rounded-xl transition-colors">
-                    Slides <ExternalLink size={16} class="ml-2" />
-                  </a>
-                )}
-                {talk.data.mediaCard && (
-                  <a href={withBase(`/media/${talk.data.mediaCard}`)} class="inline-flex items-center text-sm font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-4 py-2 rounded-xl transition-colors">
-                    {talk.data.mediaCardLabel ?? 'See All CVPR 2026 Research Highlights'} <ExternalLink size={16} class="ml-2" />
-                  </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
-          </div>
-        );
-      })}
-    </div>
+          ))}
+        </div>
+      ))}
+
+      <p class="text-sm font-[600] text-gray-500 dark:text-gray-400 px-2">
+        Events before the group was founded (September 2025) are listed in the
+        <a href={PERSONAL_NEWS_URL} target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 font-[800] hover:underline">news on Antonino Furnari's website</a>.
+      </p>
+    </section>
   </div>
 </Layout>
 
 <style is:global>
+  .engagement-details > summary::marker { color: #9ca3af; }
   .engagement-body a {
     text-decoration: underline;
     text-underline-offset: 4px;
