@@ -4,7 +4,7 @@ title: "Extended Abstracts (Collab. with Other Groups)"
 venue: "CVPR 2026 Workshops"
 type: "Poster Presentations"
 slides: ""
-upcoming: true
+upcoming: false
 speaker: ["Francesco Ragusa", "Rosario Forte", "Antonino Furnari"]
 speakerId: ["https://iplab.dmi.unict.it/francescoragusa/", "rosario_forte", "antonino_furnari"]
 mediaCard: "cvpr2026"

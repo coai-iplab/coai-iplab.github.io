@@ -4,7 +4,7 @@ title: "Co-organizing the EgoVis Workshop"
 venue: "CVPR 2026"
 type: "Workshop Co-organization"
 slides: ""
-upcoming: true
+upcoming: false
 speaker: "Antonino Furnari"
 speakerId: "antonino_furnari"
 mediaCard: "cvpr2026"
