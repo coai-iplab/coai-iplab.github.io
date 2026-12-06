@@ -1,10 +1,11 @@
 ---
 date: "3 June 2026"
+start: "2026-06-03"
+event: "CVPR 2026"
 title: "Towards Always‑On Wearable AI That Perceives, Understands, and Assists"
 venue: "VITA Workshop @ CVPR 2026"
 type: "Workshop Talk"
 slides: "https://www.antoninofurnari.it/downloads/talks/vita_cvprw_3_6_26.pdf"
-upcoming: false
 speaker: "Antonino Furnari"
 speakerId: "antonino_furnari"
 mediaCard: "cvpr2026"

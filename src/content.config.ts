@@ -62,12 +62,19 @@ const projects = defineCollection({
 const engagements = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/engagements" }),
   schema: z.object({
+    // Display date, free text (e.g. "3–7 June 2026" or "March 2026").
     date: z.string(),
+    // Sortable dates (YYYY-MM-DD). "Upcoming" vs "Past" is computed from these.
+    // When only the month is known, use the first day of the month and say so in `date`.
+    start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    // Entries sharing the same `event` are grouped in one "Co-AI @ <event>" card.
+    event: z.string().optional(),
+    eventUrl: z.string().optional(),
     type: z.string(),
     title: z.string(),
     venue: z.string(),
     slides: z.string().optional(),
-    upcoming: z.boolean().default(false),
     speaker: z.union([z.string(), z.array(z.string())]),
     speakerId: z.union([z.string(), z.array(z.string())]),
     mediaCard: z.string().optional(),

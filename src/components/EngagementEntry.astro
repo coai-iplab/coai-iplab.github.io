@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import { ExternalLink } from 'lucide-react';
+import { COLORS } from '../utils/constants';
+import { withBase } from '../lib/url';
+import { speakersOf, type Engagement } from '../lib/engagements';
+
+interface Props {
+  entry: Engagement;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const hasBody = (entry.body ?? '').trim().length > 0;
+const speakers = speakersOf(entry);
+const isPaper = /poster|oral|paper/i.test(data.type);
+// Entries whose body is the main content (e.g. a table of papers) start expanded.
+const openByDefault = !!data.hideSpeakers;
+const linkLabel = data.paperUrl?.startsWith('/talks/') ? 'Talk Preview' : 'Paper Page';
+---
+
+<div class="py-5 first:pt-0 last:pb-0">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+    <span class="text-xs font-[900] text-gray-400 dark:text-gray-500 font-mono">{data.date}</span>
+    <span
+      class="px-2.5 py-0.5 rounded-full text-[10px] font-[800] uppercase tracking-wider"
+      style={`background-color: ${COLORS.teal}15; color: ${COLORS.teal};`}
+    >
+      {data.type}
+    </span>
+  </div>
+  <h4 class="text-lg font-[900] text-gray-900 dark:text-white leading-snug mb-1">{data.title}</h4>
+  <p class="text-gray-600 dark:text-gray-300 font-[700] text-sm mb-1">{data.venue}</p>
+  {!data.hideSpeakers && (
+    <p class="text-gray-500 dark:text-gray-400 text-sm font-[700]">
+      {isPaper && 'Authors: '}
+      {speakers.map((sp, idx) => (
+        <span>
+          {sp.id ? (
+            <a
+              href={sp.id.startsWith('http') ? sp.id : withBase(`/team/${sp.id}`)}
+              class="text-blue-600 dark:text-blue-400 hover:underline font-[800]"
+            >{sp.name}</a>
+          ) : sp.name}{idx < speakers.length - 1 ? (speakers.length > 2 ? ', ' : ' & ') : ''}
+        </span>
+      ))}
+    </p>
+  )}
+
+  {hasBody && (
+    <details class="engagement-details mt-2" open={openByDefault}>
+      <summary class="cursor-pointer select-none text-sm font-[800] text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
+        Details
+      </summary>
+      <div class="text-gray-600 dark:text-gray-400 font-[500] leading-relaxed mt-2 engagement-body prose prose-sm max-w-none">
+        <Content />
+      </div>
+    </details>
+  )}
+
+  {(data.paperUrl || data.slides) && (
+    <div class="flex flex-wrap gap-2 mt-3">
+      {data.paperUrl && (
+        <a href={withBase(data.paperUrl)} class="inline-flex items-center text-xs font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1.5 rounded-lg transition-colors">
+          {linkLabel} <ExternalLink size={12} class="ml-1" />
+        </a>
+      )}
+      {data.slides && (
+        <a href={data.slides} target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-[900] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-3 py-1.5 rounded-lg transition-colors">
+          Slides <ExternalLink size={12} class="ml-1" />
+        </a>
+      )}
+    </div>
+  )}
+</div>

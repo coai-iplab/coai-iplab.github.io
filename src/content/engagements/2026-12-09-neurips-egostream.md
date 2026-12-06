@@ -1,10 +1,11 @@
 ---
 date: "9 December 2026"
+start: "2026-12-09"
+event: "NeurIPS 2026"
 title: "EGOSTREAM: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision"
 venue: "NeurIPS 2026 (Sydney), Evaluations & Datasets Track"
 type: "Poster Presentations"
 slides: ""
-upcoming: true
 speaker: ["Rosario Forte", "Giuseppe Lando", "Antonino Furnari"]
 speakerId: ["rosario_forte", "giuseppe_lando", "antonino_furnari"]
 mediaCard: "neurips2026"

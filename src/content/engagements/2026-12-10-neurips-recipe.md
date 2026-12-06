@@ -1,10 +1,11 @@
 ---
 date: "10 December 2026"
+start: "2026-12-10"
+event: "NeurIPS 2026"
 title: "RECIPE: Procedural Planning via Grounding in Instructional Video"
 venue: "NeurIPS 2026 (Atlanta), Main Track · Collaboration with Northeastern University"
 type: "Poster Presentations"
 slides: ""
-upcoming: true
 speaker: ["Luigi Seminara (University of Catania & Northeastern University)", "Antonino Furnari", "Lorenzo Torresani (Northeastern University)"]
 speakerId: ["https://seminaraluigi.altervista.org", "antonino_furnari", "https://www.khoury.northeastern.edu/people/lorenzo-torresani/"]
 mediaCard: "neurips2026"

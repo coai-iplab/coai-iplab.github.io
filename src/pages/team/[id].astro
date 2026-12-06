@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import { GraduationCap, ExternalLink, Presentation } from "lucide-react";
 import { COLORS } from "../../utils/constants";
 import { withBase } from "../../lib/url";
+import { byStartDesc } from '../../lib/engagements';
 
 export async function getStaticPaths() {
   const team = await getCollection("team");
@@ -111,7 +112,7 @@ const memberTalks = allTalks.filter((talk) => {
     ? talk.data.speakerId
     : [talk.data.speakerId];
   return ids.includes(member.id);
-});
+}).sort(byStartDesc);
 
 const getAvatar = (seed: string, colorHex: string) =>
   `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(seed)}&backgroundColor=${colorHex.replace("#", "")}`;

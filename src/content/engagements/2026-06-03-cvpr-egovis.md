@@ -1,10 +1,11 @@
 ---
 date: "3 June 2026"
+start: "2026-06-03"
+event: "CVPR 2026"
 title: "Co-organizing the EgoVis Workshop"
 venue: "CVPR 2026"
 type: "Workshop Co-organization"
 slides: ""
-upcoming: false
 speaker: "Antonino Furnari"
 speakerId: "antonino_furnari"
 mediaCard: "cvpr2026"
