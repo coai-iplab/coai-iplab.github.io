@@ -131,7 +131,7 @@ const getTeaserUrl = (teaser?: string) => {
   >
     <div class="border-b border-gray-200 dark:border-gray-800 pb-8">
       <h2
-        class="text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight"
+        class="text-4xl sm:text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight"
       >
         Publications
       </h2>
@@ -152,7 +152,7 @@ const getTeaserUrl = (teaser?: string) => {
                 const primaryLink = getPrimaryLink(pub);
                 const teaserUrl = getTeaserUrl(pub.data.teaser);
                 return (
-                  <div class="bg-white dark:bg-gray-900 p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col md:flex-row gap-6">
+                  <div class="bg-white dark:bg-gray-900 p-5 sm:p-6 md:p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col md:flex-row gap-6">
                     <div class="flex-grow">
                       <div class="flex flex-wrap items-center gap-2 mb-3">
                         <span

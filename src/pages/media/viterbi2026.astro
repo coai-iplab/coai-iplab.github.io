@@ -531,5 +531,15 @@ const bath_logo = getBase64Local("images/logos/Bath-Logo.png", "image/png");
         grid-template-columns: 1fr !important;
       }
     }
+
+    @media (max-width: 560px) {
+      .card-header {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .header-logos {
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </Layout>

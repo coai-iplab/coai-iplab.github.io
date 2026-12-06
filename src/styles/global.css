@@ -1,3 +1,14 @@
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
+
+/* Fixed-width social cards (media pages) must never exceed the viewport. */
+.media-page > .action-bar,
+.media-page .share-card {
+  max-width: 100%;
+}
+
+/* Long URLs and unbroken words should wrap instead of widening the page. */
+main {
+  overflow-wrap: break-word;
+}
