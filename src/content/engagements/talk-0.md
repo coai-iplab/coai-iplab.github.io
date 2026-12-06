@@ -4,7 +4,7 @@ title: "Towards Always‑On Wearable AI That Perceives, Understands, and Assists
 venue: "VITA Workshop @ CVPR 2026"
 type: "Workshop Talk"
 slides: "https://www.antoninofurnari.it/downloads/talks/vita_cvprw_3_6_26.pdf"
-upcoming: true
+upcoming: false
 speaker: "Antonino Furnari"
 speakerId: "antonino_furnari"
 mediaCard: "cvpr2026"

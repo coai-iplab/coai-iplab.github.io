@@ -4,7 +4,7 @@ title: "ViterbiPlanNet: Injecting Procedural Knowledge via Differentiable Viterb
 venue: "CVPR 2026 Workshops & Main Conference"
 type: "Oral & Poster Presentations"
 slides: ""
-upcoming: true
+upcoming: false
 speaker: ["Luigi Seminara", "Davide Moltisanti (University of Bath)", "Antonino Furnari"]
 speakerId: ["luigi_seminara", "https://www.davidemoltisanti.com/research/", "antonino_furnari"]
 mediaCard: "cvpr2026"

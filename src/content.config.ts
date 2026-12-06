@@ -71,6 +71,7 @@ const engagements = defineCollection({
     speaker: z.union([z.string(), z.array(z.string())]),
     speakerId: z.union([z.string(), z.array(z.string())]),
     mediaCard: z.string().optional(),
+    mediaCardLabel: z.string().optional(),
     paperUrl: z.string().optional(),
     hideSpeakers: z.boolean().optional(),
   })
