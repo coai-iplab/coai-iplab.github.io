@@ -16,13 +16,13 @@ const contactData = contactEntry ? contactEntry.data : {
 <Layout title="Co-AI Research Group | Contact">
   <div class="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-2xl mx-auto">
     <header class="border-b border-gray-200 dark:border-gray-800 pb-8 text-center">
-      <h2 class="text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight">{contactData.title}</h2>
+      <h2 class="text-4xl sm:text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight">{contactData.title}</h2>
       <p class="text-xl text-gray-600 dark:text-gray-300 font-[600] leading-relaxed">
         {contactData.description}
       </p>
     </header>
 
-    <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-10 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col items-center text-center">
+    <div class="bg-white dark:bg-gray-900 rounded-3xl p-5 sm:p-8 md:p-10 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col items-center text-center">
       <div class="w-20 h-20 rounded-3xl flex items-center justify-center mb-6 shadow-sm" style={`background-color: ${COLORS.teal}15; color: ${COLORS.teal};`}>
         <Mail size={38} />
       </div>

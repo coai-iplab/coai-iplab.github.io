@@ -23,14 +23,14 @@ const mvData = mvEntry ? mvEntry.data : {
   <div class="space-y-16 animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-4xl">
     {/* Page Header */}
     <header class="max-w-4xl border-b border-gray-200 dark:border-gray-800 pb-8">
-      <h2 class="text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight">{mvData.title}</h2>
+      <h2 class="text-4xl sm:text-5xl font-[900] text-gray-900 dark:text-white mb-4 tracking-tight">{mvData.title}</h2>
       <p class="text-xl text-gray-600 dark:text-gray-300 font-[600] leading-relaxed">
         {mvData.subtitle}
       </p>
     </header>
 
     {/* Who We Are */}
-    <section class="bg-white dark:bg-gray-900 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
+    <section class="bg-white dark:bg-gray-900 p-5 sm:p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
       <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={`background-color: ${COLORS.purple}15; color: ${COLORS.purple};`}>
         <Users size={26} />
       </div>
@@ -47,7 +47,7 @@ const mvData = mvEntry ? mvEntry.data : {
     </section>
 
     {/* Vision */}
-    <section class="bg-white dark:bg-gray-900 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
+    <section class="bg-white dark:bg-gray-900 p-5 sm:p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
       <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={`background-color: ${COLORS.navy}15; color: ${COLORS.navy};`}>
         <Eye size={26} />
       </div>
@@ -59,7 +59,7 @@ const mvData = mvEntry ? mvEntry.data : {
     </section>
 
     {/* Research */}
-    <section class="bg-white dark:bg-gray-900 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
+    <section class="bg-white dark:bg-gray-900 p-5 sm:p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row gap-8 items-start">
       <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={`background-color: ${COLORS.teal}15; color: ${COLORS.teal};`}>
         <Brain size={26} />
       </div>

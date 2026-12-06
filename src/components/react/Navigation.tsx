@@ -5,7 +5,7 @@ import { withBase } from '../../lib/url';
 
 const CoAILogo = () => (
   <a href={withBase('/')} className="flex items-center cursor-pointer">
-    <img src={withBase('/images/logos/coai-logo.png')} alt="Co-AI Research Group" className="h-10 md:h-12 w-auto" />
+    <img src={withBase('/images/logos/coai-logo.png')} alt="Co-AI Research Group" className="h-10 lg:h-12 w-auto" />
   </a>
 );
 
@@ -50,7 +50,7 @@ export default function Navigation({ currentPath }) {
   return (
     <>
       {/* Mobile Top Bar */}
-      <div className="md:hidden bg-white dark:bg-gray-950 shadow-sm sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-gray-100 dark:border-gray-800 transition-colors duration-200">
+      <div className="lg:hidden bg-white dark:bg-gray-950 shadow-sm sticky top-0 z-50 px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center border-b border-gray-100 dark:border-gray-800 transition-colors duration-200">
         <div className="scale-[0.6] origin-left -ml-2">
           <CoAILogo />
         </div>
@@ -73,15 +73,15 @@ export default function Navigation({ currentPath }) {
 
       {/* Sidebar Navigation */}
       <aside className={`
-        fixed inset-y-0 left-0 z-40 w-80 bg-white dark:bg-gray-950 shadow-[10px_0_40px_rgba(0,0,0,0.03)] transform transition-transform duration-300 ease-in-out md:translate-x-0 md:sticky md:top-0 md:h-screen md:flex flex-col border-r border-gray-100 dark:border-gray-800 transition-colors duration-200
+        fixed inset-y-0 left-0 z-40 w-80 lg:w-72 xl:w-80 lg:shrink-0 bg-white dark:bg-gray-950 shadow-[10px_0_40px_rgba(0,0,0,0.03)] transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex flex-col border-r border-gray-100 dark:border-gray-800 transition-colors duration-200
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
-        <div className="p-8 hidden md:block pt-12">
+        <div className="p-8 hidden lg:block pt-12">
            <CoAILogo />
         </div>
 
         {/* Desktop Search Button */}
-        <div className="px-6 mb-2 hidden md:block">
+        <div className="px-6 mb-2 hidden lg:block">
           <button 
             onClick={() => setIsSearchOpen(true)}
             className="w-full flex items-center space-x-3 px-5 py-3 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 bg-gray-50 dark:bg-gray-900 hover:bg-gray-100/70 dark:hover:bg-gray-800/70 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-all font-bold text-sm text-left shadow-sm cursor-pointer"
@@ -92,11 +92,11 @@ export default function Navigation({ currentPath }) {
           </button>
         </div>
 
-        <nav className="flex-1 px-6 py-8 md:py-4 space-y-2 overflow-y-auto">
+        <nav className="flex-1 px-6 py-8 lg:py-4 space-y-2 overflow-y-auto">
           <div className="text-xs font-[900] text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4 px-4">Menu</div>
           
           {/* Mobile Search Link */}
-          <div className="md:hidden mb-4">
+          <div className="lg:hidden mb-4">
             <button 
               onClick={() => {
                 setIsMobileMenuOpen(false);
@@ -158,7 +158,7 @@ export default function Navigation({ currentPath }) {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-30 md:hidden"
+          className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-30 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}

@@ -16,7 +16,7 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="Co-AI Research Group - Advancing Embodied Human-AI Symbiosis" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -36,11 +36,11 @@ const { title } = Astro.props;
       gtag('config', 'G-5YTME84ECY');
     </script>
   </head>
-  <body class="min-h-screen bg-[#f8f9fa] dark:bg-gray-950 flex flex-col md:flex-row text-gray-800 dark:text-gray-200 font-sans selection:bg-teal-100 selection:text-teal-900 transition-colors duration-200" style="font-family: 'Nunito', sans-serif;">
+  <body class="min-h-screen bg-[#f8f9fa] dark:bg-gray-950 flex flex-col lg:flex-row text-gray-800 dark:text-gray-200 font-sans selection:bg-teal-100 selection:text-teal-900 transition-colors duration-200" style="font-family: 'Nunito', sans-serif;">
     <Navigation client:load currentPath={Astro.url.pathname} />
     
-    <main class="flex-1 w-full relative">
-      <div class="max-w-6xl mx-auto p-6 md:p-12 lg:px-20 lg:py-24 min-h-screen">
+    <main class="flex-1 w-full min-w-0 relative">
+      <div class="max-w-6xl mx-auto px-4 py-6 sm:p-6 md:p-12 lg:px-10 xl:px-20 lg:py-24 min-h-screen">
         <slot />
       </div>
     </main>
