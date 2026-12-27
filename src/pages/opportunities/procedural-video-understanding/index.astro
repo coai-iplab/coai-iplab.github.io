@@ -1,0 +1,68 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { withBase } from '../../../lib/url';
+import '../../../styles/postdoc-opportunity.css';
+
+const title = 'Postdoctoral research in procedural video understanding';
+---
+<Layout title={`${title} | Co-AI`}>
+  <article class="postdoc-page">
+    <header class="postdoc-header">
+      <p class="postdoc-status">Official call expected in January 2027</p>
+      <h1>Postdoctoral research in procedural video understanding</h1>
+      <p class="postdoc-intro">Develop models that verify the steps of an industrial maintenance procedure from first-person video, then build and evaluate a wearable-camera prototype with users.</p>
+    </header>
+
+    <dl class="postdoc-facts" aria-label="Contract details">
+      <div>
+        <dt>Location</dt>
+        <dd>University of Catania, Italy</dd>
+      </div>
+      <div>
+        <dt>Research contract</dt>
+        <dd>Two years, with the possibility of a third</dd>
+      </div>
+      <div>
+        <dt>Anticipated start</dt>
+        <dd>February or March 2027</dd>
+      </div>
+    </dl>
+
+    <div class="postdoc-sections">
+      <section aria-labelledby="postdoc-research">
+        <h2 id="postdoc-research">Research focus</h2>
+        <p>The central question is how to verify completed steps from first-person video during an industrial maintenance task. We will develop models that recognise fine-grained actions and align a live egocentric video stream with a structured representation of the procedure. We will test how reliably they can identify the current step and flag omissions or deviations in real time.</p>
+      </section>
+
+      <section aria-labelledby="postdoc-activities">
+        <h2 id="postdoc-activities">What you’ll work on</h2>
+        <ul class="postdoc-list">
+          <li>Design a lab setup that reproduces an industrial maintenance task.</li>
+          <li>Collect and annotate wearable-camera video from multiple participants, including correct runs and deliberately introduced errors such as omissions or steps performed out of order.</li>
+          <li>Build a real-time lab demonstrator with wearable devices and integrate the models into it.</li>
+          <li>Run a comparative user study to measure how the prototype affects task time, procedural errors, usability and perceived workload.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="postdoc-profile">
+        <h2 id="postdoc-profile">Candidate profile</h2>
+        <p>We’re interested in researchers with a PhD in computer science, engineering, or a related field, a research background in computer vision or machine learning, and experience designing, implementing and evaluating deep learning models.</p>
+        <p>Experience with egocentric video, temporal video understanding, hands-on prototyping or user studies is welcome.</p>
+      </section>
+
+      <section aria-labelledby="postdoc-group">
+        <h2 id="postdoc-group">About Co-AI</h2>
+        <p>The Collaborative Artificial Intelligence research group is part of the Image Processing Laboratory at the University of Catania.</p>
+        <p><a class="postdoc-text-link" href={withBase('/research/')}>Explore our research <span aria-hidden="true">→</span></a></p>
+      </section>
+
+      <section aria-labelledby="postdoc-contact" class="postdoc-contact">
+        <h2 id="postdoc-contact">If you’re interested</h2>
+        <p>Email Antonino Furnari with your CV and a brief note (3–5 sentences) explaining what interests you about the role and how your past research connects to it. A Google Scholar link is welcome.</p>
+        <p><strong>Email subject</strong><br />Procedural Video Understanding Postdoc – Your Name</p>
+        <p><a href="mailto:antonino.furnari@unict.it?subject=Procedural%20Video%20Understanding%20Postdoc%20%E2%80%93%20Your%20Name" class="postdoc-text-link">antonino.furnari@unict.it</a></p>
+        <p>Formal application instructions will be published in the official call.</p>
+      </section>
+    </div>
+  </article>
+</Layout>
